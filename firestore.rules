@@ -1,0 +1,60 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    function isDocOwner() {
+      return isAuthenticated() && request.auth.uid == resource.data.uid;
+    }
+
+    function incomingDocOwner() {
+      return isAuthenticated() && request.auth.uid == request.resource.data.uid;
+    }
+
+    // User Profiles
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.uid == userId;
+      allow update: if isOwner(userId) && request.resource.data.uid == userId;
+    }
+
+    // Transactions
+    match /transactions/{transactionId} {
+      allow read: if isDocOwner();
+      allow create: if incomingDocOwner();
+      allow update: if isDocOwner() && incomingDocOwner();
+      allow delete: if isDocOwner();
+    }
+
+    // Savings Goals
+    match /savingsGoals/{goalId} {
+      allow read: if isDocOwner();
+      allow create: if incomingDocOwner();
+      allow update: if isDocOwner() && incomingDocOwner();
+      allow delete: if isDocOwner();
+    }
+
+    // Savings History
+    match /savingsHistory/{historyId} {
+      allow read: if isDocOwner();
+      allow create: if incomingDocOwner();
+      allow update: if isDocOwner() && incomingDocOwner();
+      allow delete: if isDocOwner();
+    }
+
+    // Assets
+    match /assets/{assetId} {
+      allow read: if isDocOwner();
+      allow create: if incomingDocOwner();
+      allow update: if isDocOwner() && incomingDocOwner();
+      allow delete: if isDocOwner();
+    }
+  }
+}

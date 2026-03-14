@@ -1,0 +1,97 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Profile",
+      "description": "Stores user-specific settings and profile information.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "phoneNumber": { "type": "string", "description": "User's phone number" },
+        "displayName": { "type": "string", "description": "User's display name" },
+        "currency": { "type": "string", "description": "User's preferred currency code" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "phoneNumber"]
+    },
+    "transactions": {
+      "title": "Transaction",
+      "description": "Financial transaction record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "title": { "type": "string" },
+        "amount": { "type": "number" },
+        "type": { "type": "string", "enum": ["income", "expense"] },
+        "category": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "note": { "type": "string" }
+      },
+      "required": ["uid", "title", "amount", "type", "category", "date"]
+    },
+    "savingsGoals": {
+      "title": "Savings Goal",
+      "description": "User savings goal.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "title": { "type": "string" },
+        "target": { "type": "number" },
+        "saved": { "type": "number" },
+        "desc": { "type": "string" },
+        "status": { "type": "string" },
+        "imgUrl": { "type": "string" }
+      },
+      "required": ["uid", "title", "target", "saved"]
+    },
+    "savingsHistory": {
+      "title": "Savings History",
+      "description": "Savings history record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "goalId": { "type": "string" },
+        "goalTitle": { "type": "string" },
+        "amount": { "type": "number" },
+        "date": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "goalId", "amount", "date"]
+    },
+    "assets": {
+      "title": "Asset",
+      "description": "Investment asset record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "ticker": { "type": "string" },
+        "type": { "type": "string", "enum": ["Stock", "Crypto", "Bond", "ETF"] },
+        "shares": { "type": "number" },
+        "avgPrice": { "type": "number" },
+        "currentPrice": { "type": "number" }
+      },
+      "required": ["uid", "name", "ticker", "type", "shares", "avgPrice", "currentPrice"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "users",
+      "description": "User profile document"
+    },
+    "/transactions/{transactionId}": {
+      "schema": "transactions",
+      "description": "User transactions"
+    },
+    "/savingsGoals/{goalId}": {
+      "schema": "savingsGoals",
+      "description": "User savings goals"
+    },
+    "/savingsHistory/{historyId}": {
+      "schema": "savingsHistory",
+      "description": "User savings history"
+    },
+    "/assets/{assetId}": {
+      "schema": "assets",
+      "description": "User assets"
+    }
+  }
+}
